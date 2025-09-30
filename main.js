@@ -122,7 +122,10 @@ async function renderTodos() {
                 const response = confirm(`Bạn có chắc chắn muốn xóa: "${taskTitle}" không`);
                 if (response) {
                     const id = btnDelete.getAttribute("data-id");
-                    await deleteTodo(id);
+                    const result = await deleteTodo(id);
+                    if (result.success) {
+                        renderTodos()
+                    }
                 }
             }
 
@@ -135,9 +138,13 @@ async function renderTodos() {
                     while (taskTitleValue.trim() === '') {
                         taskTitleValue = prompt("Vui lòng nhập tên việc làm của bạn");
                     }
-                    await updateTodo(id, {
+                    const result = await updateTodo(id, {
                         title: taskTitleValue
                     })
+
+                    if (result.success) {
+                        renderTodos()
+                    }
                 }
             }
 
@@ -145,9 +152,13 @@ async function renderTodos() {
                 const id = btnDone.getAttribute("data-id");
                 const completedValue = btnDone.getAttribute("data-va");
 
-                await updateTodo(id, {
+                const result = await updateTodo(id, {
                     completed: !(completedValue === "true")
                 })
+
+                if (result.success) {
+                    renderTodos()
+                }
             }
 
 
